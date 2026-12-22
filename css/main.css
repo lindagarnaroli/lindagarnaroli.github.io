@@ -1,0 +1,133 @@
+/* main.css · basi del sito: variabili, tipografia, contenitore della griglia, elementi ricorrenti */
+
+/* =========================================================
+   LGA · Linda Garnaroli — stile del sito
+   Griglia: Bootstrap 5 (12 colonne su desktop).
+   Margini laterali: 64px su desktop, 20px su mobile.
+   Spazio tra le colonne (gutter): 20px desktop, 16px mobile.
+   ========================================================= */
+
+:root {
+  --dk: #201c18;          /* scuro */
+  --cream: #fffaf0;       /* card */
+  --page: #f3eee3;        /* sfondo pagina */
+  --green: #b3c98f;
+  --pink: #e3a29a;
+  --blue: #8fb8c9;
+  --yellow: #ebc35f;
+  --margin: 20px;
+  --gutter: 16px;
+  --offset: 12px;         /* spostamento degli sfondi colorati */
+  --radius: 24px;
+  --f-title: "Bricolage Grotesque", system-ui, sans-serif;
+  --f-text: "DM Sans", system-ui, sans-serif;
+}
+
+@media (min-width: 992px) {
+  :root {
+    --margin: 64px;
+    --gutter: 20px;
+    --offset: 18px;
+    --radius: 32px;
+  }
+}
+
+/* ---------- base ---------- */
+html { scroll-padding-top: 110px; overflow-x: clip; }
+html.morbido { scroll-behavior: smooth; }   /* attivato dopo il caricamento, così i salti da altre pagine sono immediati */
+body {
+  background: var(--page);
+  color: var(--dk);
+  font-family: var(--f-text);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+@media (min-width: 992px) { body { font-size: 20px; } }
+
+h1, h2, h3, h4, .f-title {
+  font-family: var(--f-title);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+  margin: 0;
+}
+p { margin: 0; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+
+/* contenitore con i margini della griglia */
+.wrap {
+  --bs-gutter-x: var(--gutter);
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+.wrap > .row { --bs-gutter-x: var(--gutter); }
+
+.section { padding-block: 72px; }
+@media (min-width: 992px) { .section { padding-block: 120px; } }
+
+.title-xl { font-size: 56px; }
+@media (min-width: 992px) { .title-xl { font-size: 120px; } }
+
+.lead-text { font-size: 18px; line-height: 1.45; }
+@media (min-width: 992px) { .lead-text { font-size: 28px; } }
+
+/* ---------- elementi ricorrenti ---------- */
+
+/* sfondo colorato sfalsato dietro card e foto */
+.offset-bg { position: relative; isolation: isolate; }
+.offset-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--acc, var(--green));
+  transform: translate(calc(var(--offset) * -1), calc(var(--offset) * -1));
+  z-index: -1;
+}
+.offset-bg.to-right::before { transform: translate(var(--offset), calc(var(--offset) * -1)); }
+
+.acc-green  { --acc: var(--green); }
+.acc-pink   { --acc: var(--pink); }
+.acc-blue   { --acc: var(--blue); }
+.acc-yellow { --acc: var(--yellow); }
+
+.photo {
+  border-radius: var(--radius);
+  border: 2px solid var(--dk);
+  overflow: hidden;
+  background: #ddd;
+}
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.caption { font-size: 14px; margin-top: 14px; }
+@media (min-width: 992px) { .caption { font-size: 18px; margin-top: 18px; } }
+
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  background: var(--dk);
+  color: var(--cream);
+  font-weight: 700;
+  font-size: 15px;
+  padding: 12px 24px;
+  text-decoration: none;
+  border: 0;
+  transition: transform .2s ease;
+}
+.btn-pill:hover { color: var(--cream); transform: translateY(-2px); }
+@media (min-width: 992px) { .btn-pill { font-size: 18px; padding: 14px 28px; } }
+
+.kicker {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+

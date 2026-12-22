@@ -11,7 +11,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const MODELLO = 'models/occhiali-kapriol.glb';
+const MODELLO = 'assets/models/occhiali-kapriol.glb';
 const COLORI = {
   originale: { stanghette: 0x1c1c1e, snodo: 0xe8732a },
   salvia:    { stanghette: 0x7d9a5a, snodo: 0x1c1c1e },

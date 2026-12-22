@@ -22,3 +22,13 @@ python3 -m http.server 8000
 e visita http://localhost:8000
 
 Font: Bricolage Grotesque e DM Sans (Google Fonts). Le foto delle pagine storia riportano i crediti in fondo a ogni pagina.
+
+## Struttura delle cartelle
+- `css/bootstrap-grid.css` – griglia di Bootstrap 5.3.3 (righe, colonne, utility)
+- `css/main.css` – basi: variabili, tipografia, contenitore della griglia, elementi ricorrenti
+- `css/style.css` – stile delle sezioni, versione desktop e mobile
+- `js/main.js` – menu, animazioni, striscia della storia
+- `js/occhiali-3d.js` – modello 3D degli occhiali e prova sul viso
+- `assets/` – video e modello 3D
+- `img/` – fotografie
+- `index.html` e `storia-*.html` – le pagine
