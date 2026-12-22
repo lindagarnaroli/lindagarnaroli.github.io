@@ -852,3 +852,6 @@ html.salto body { visibility: hidden; }
 /* riquadro colorato in fondo alle pagine della storia: più staccato dall'immagine sopra */
 main .blocco:has(.photo) + .blocco.box-colore:not(:has(.photo)) { margin-top: 64px; }
 @media (min-width: 992px) { main .blocco:has(.photo) + .blocco.box-colore:not(:has(.photo)) { margin-top: 112px; } }
+
+/* ovale attorno a "utile": bianco su desktop, rosa su mobile */
+@media (min-width: 992px) { .hero .cerchio-wrap svg path { stroke: #fffaf0; } }
